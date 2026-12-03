@@ -19,7 +19,7 @@ func hitungKelilingDanLuas(r uint32) (keliling float32, luas float32) {
 }
 
 func main() {
-	const jariJari uint32 = 4
+	var jariJari uint32 = 4
 	keliling, luas := hitungKelilingDanLuas(jariJari)
 	fmt.Printf("Jari - jari : %d, luas: %.4f, keliling: %.4f", jariJari, keliling, luas)
 }
