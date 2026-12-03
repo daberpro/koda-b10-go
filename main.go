@@ -48,10 +48,25 @@ func sisipkanAngka(scores []int) []int {
 	return leftSlice
 }
 
+type pendidikan struct {
+	Nama    string
+	Jurusan string
+}
+
+type data struct {
+	Nama              string
+	Foto              string
+	Email             string
+	Umur              uint
+	NoTelp            string
+	StatusPernikahan  bool
+	RiwayatPendidikan []pendidikan
+}
+
 func main() {
 
-	scores := []int{50, 75, 20, 32, 90, 66}
-	fmt.Println(sisipkanAngka(scores))
+	// scores := []int{50, 75, 20, 32, 90, 66}
+	// fmt.Println(sisipkanAngka(scores))
 
 	// 	checkIfNotDigit := regexp.MustCompile(`[0-9]+`)
 	//
