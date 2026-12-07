@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"github.com/daberpro/koda-b10-go/internals/lingkaran"
+	"github.com/daberpro/koda-b10-go/internals/panichandle"
 	"github.com/daberpro/koda-b10-go/internals/searching"
 	"github.com/daberpro/koda-b10-go/internals/segitiga"
 	"github.com/daberpro/koda-b10-go/internals/structure"
@@ -25,6 +26,7 @@ func main() {
 	fmt.Println("2. Membuat segitiga siku - siku terbalik")
 	fmt.Println("3. Simple user struct")
 	fmt.Println("4. Simple user from users")
+	fmt.Println("5. Panic handling using recover")
 	fmt.Print("Masukan input anda: ")
 	for scan.Scan() {
 
@@ -97,6 +99,16 @@ func main() {
 					fmt.Printf("User name: %s\n", usrFiltered)
 				}
 			}
+		case "5":
+
+			fmt.Print("Masukan file path realtive: ")
+			if scan.Scan() {
+				errRead := panichandle.ReadFile(scan.Text())
+				if errRead != nil {
+					fmt.Println(errRead.Error())
+				}
+			}
+
 		case "0":
 			return
 
@@ -110,6 +122,7 @@ func main() {
 		fmt.Println("2. Membuat segitiga siku - siku terbalik")
 		fmt.Println("3. Simple user struct")
 		fmt.Println("4. Simple user from users")
+		fmt.Println("5. Panic handling using recover")
 
 		fmt.Print("Masukan input anda: ")
 
