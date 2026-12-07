@@ -8,7 +8,9 @@ import (
 	"strconv"
 
 	"github.com/daberpro/koda-b10-go/internals/lingkaran"
+	"github.com/daberpro/koda-b10-go/internals/searching"
 	"github.com/daberpro/koda-b10-go/internals/segitiga"
+	"github.com/daberpro/koda-b10-go/internals/structure"
 )
 
 func main() {
@@ -21,6 +23,8 @@ func main() {
 	fmt.Println("0. Exit ")
 	fmt.Println("1. Hitung luas dan keliling lingkaran")
 	fmt.Println("2. Membuat segitiga siku - siku terbalik")
+	fmt.Println("3. Simple user struct")
+	fmt.Println("4. Simple user from users")
 	fmt.Print("Masukan input anda: ")
 	for scan.Scan() {
 
@@ -59,6 +63,40 @@ func main() {
 				}
 			}
 
+		case "3":
+
+			user := structure.Data{
+				Nama:             "Ari susanto",
+				Foto:             "foto.jpg",
+				Email:            "ari.susanto.dev@gmail.com",
+				Umur:             20,
+				NoTelp:           "0888888888",
+				StatusPernikahan: false,
+				RiwayatPendidikan: []structure.Pendidikan{
+					{Nama: "SMA 01 SKD", Jurusan: "MIPA"},
+					{Nama: "STMIK PTK", Jurusan: "TI"},
+				},
+			}
+			fmt.Printf("Nama: %s\nFoto: %s\nEmail: %s\nUmur: %d\nNoTelp: %s\nStatusPernikahan: %v\n", user.Nama, user.Foto, user.Email, user.Umur, user.NoTelp, user.StatusPernikahan)
+			fmt.Println("Pendidikan: ")
+			for _, p := range user.RiwayatPendidikan {
+				fmt.Printf("Nama sekolah: %s, Jurusan: %s\n", p.Nama, p.Jurusan)
+			}
+		case "4":
+			users := []string{"John", "Jack", "Starla", "Johny deep", "alex smith", "granda smith"}
+			for _, usr := range users {
+				fmt.Printf("User name: %s\n", usr)
+			}
+			fmt.Print("\nSearch user by name: ")
+			if scan.Scan() {
+				user := scan.Text()
+				result := searching.SearchUserFromUsers(users, user)
+
+				fmt.Println("Match user by name: ")
+				for _, usrFiltered := range result {
+					fmt.Printf("User name: %s\n", usrFiltered)
+				}
+			}
 		case "0":
 			return
 
@@ -70,6 +108,9 @@ func main() {
 		fmt.Println("0. Exit ")
 		fmt.Println("1. Hitung luas dan keliling lingkaran")
 		fmt.Println("2. Membuat segitiga siku - siku terbalik")
+		fmt.Println("3. Simple user struct")
+		fmt.Println("4. Simple user from users")
+
 		fmt.Print("Masukan input anda: ")
 
 	}
