@@ -13,11 +13,10 @@ func SegitigaSikuSikuTerbalik(tinggi int) error {
 
 	for t := tinggi; t > 0; t-- {
 		var result strings.Builder
-		result.WriteString("")
 		for i := 0; i < t; i++ {
 			result.WriteString("*")
 		}
-		fmt.Println(result)
+		fmt.Println(result.String())
 	}
 
 	return nil
