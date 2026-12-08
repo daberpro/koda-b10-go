@@ -7,8 +7,10 @@ import (
 	"regexp"
 	"strconv"
 
+	"github.com/daberpro/koda-b10-go/internals/checkout"
 	"github.com/daberpro/koda-b10-go/internals/lingkaran"
 	"github.com/daberpro/koda-b10-go/internals/panichandle"
+	"github.com/daberpro/koda-b10-go/internals/person"
 	"github.com/daberpro/koda-b10-go/internals/searching"
 	"github.com/daberpro/koda-b10-go/internals/segitiga"
 	"github.com/daberpro/koda-b10-go/internals/structure"
@@ -27,6 +29,8 @@ func main() {
 	fmt.Println("3. Simple user struct")
 	fmt.Println("4. Simple user from users")
 	fmt.Println("5. Panic handling using recover")
+	fmt.Println("6. Struct method")
+	fmt.Println("7. Interface checkout")
 	fmt.Print("Masukan input anda: ")
 	for scan.Scan() {
 
@@ -101,13 +105,35 @@ func main() {
 			}
 		case "5":
 
-			fmt.Print("Masukan file path realtive: ")
+			fmt.Print("Masukan file path relative: ")
 			if scan.Scan() {
 				errRead := panichandle.ReadFile(scan.Text())
 				if errRead != nil {
 					fmt.Println(errRead.Error())
 				}
 			}
+		case "6":
+
+			var person *person.Person = person.NewPerson("Ari", "Depok, Jawa Barat", "+62888888888")
+			person.Greet()
+			person.SetName("Andi")
+			person.Greet()
+
+		case "7":
+
+			m1 := checkout.Bank{}
+			m2 := checkout.Online{}
+			m3 := checkout.Fake{
+				Total: make([]int, 1),
+			}
+
+			prices := []int{10, 25, 31, 42}
+			checkout.Checkout(m1, prices)
+			checkout.Checkout(m2, prices)
+			checkout.Checkout(&m3, prices)
+
+			fmt.Println("========== Fake ============")
+			fmt.Printf("Total pembayaran fiktif : %d\n\n", m3.Total[0])
 
 		case "0":
 			return
@@ -123,6 +149,8 @@ func main() {
 		fmt.Println("3. Simple user struct")
 		fmt.Println("4. Simple user from users")
 		fmt.Println("5. Panic handling using recover")
+		fmt.Println("6. Struct method")
+		fmt.Println("7. Interface checkout")
 
 		fmt.Print("Masukan input anda: ")
 
