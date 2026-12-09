@@ -22,6 +22,20 @@ type Fake struct {
 	Total []int
 }
 
+func NewBank() Bank {
+	return Bank{}
+}
+
+func NewOnline() Online {
+	return Online{}
+}
+
+func NewFake() *Fake {
+	return &Fake{
+		Total: make([]int, 0, 5),
+	}
+}
+
 func (Bank) Checkout(prices []int) error {
 	total := 0
 	fmt.Println("========== Bank ============")
@@ -56,13 +70,21 @@ func (f *Fake) Checkout(prices []int) error {
 		f.Total = make([]int, 1)
 	}
 
+	total := 0
 	for _, p := range prices {
-		f.Total[0] += p
+		if p <= 0 {
+			return errors.New("Nothing to checkout!")
+		}
+		total += p
 	}
-
-	if f.Total[0] <= 0 {
-		return errors.New("Nothing to checkout!")
-	}
+	f.Total = append(f.Total, total)
 
 	return nil
+}
+
+func (f *Fake) PrintTotals() {
+	fmt.Println("Totals: ")
+	for _, t := range f.Total {
+		fmt.Println(t)
+	}
 }

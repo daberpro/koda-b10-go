@@ -16,6 +16,10 @@ func NewPerson(name, address, phone string) *Person {
 	}
 }
 
+func (p *Person) Print() {
+	fmt.Printf("Name: %s,\nAddress: %s,\nPhone: %s\n", p.Name, p.Address, p.Phone)
+}
+
 func (p *Person) Greet() {
 	fmt.Printf("Hi! %s\n", p.Name)
 }

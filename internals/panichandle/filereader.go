@@ -8,6 +8,9 @@ import (
 
 func ReadFile(path string) error {
 	file, errOpenFile := os.Open(path)
+	if errOpenFile != nil {
+		return fmt.Errorf("Error occured when open file %s, because %s", path, errOpenFile.Error())
+	}
 	defer func() {
 		file.Close()
 		catchedPanic := recover()
@@ -15,10 +18,6 @@ func ReadFile(path string) error {
 			fmt.Printf("Error occured looks like the path is not a valid file, continue...")
 		}
 	}()
-
-	if errOpenFile != nil {
-		return fmt.Errorf("Error occured when open file %s, because %s", path, errOpenFile.Error())
-	}
 
 	res, errRead := io.ReadAll(file)
 	if errRead != nil {
